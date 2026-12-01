@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from './components/Navbar.jsx';
+import AppShell from './components/AppShell.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Login from './pages/auth/Login.jsx';
 import Register from './pages/auth/Register.jsx';
@@ -9,7 +9,6 @@ import Privacy from './pages/auth/Privacy.jsx';
 import Support from './pages/auth/Support.jsx';
 import Dashboard from './pages/dashboard/MainDashboard.jsx';
 import Notifications from './pages/Notifications.jsx';
-// Members 2-4: apne pages yahan import karein
 import WorkoutList from './pages/workouts/WorkoutList.jsx';
 import WorkoutForm from './pages/workouts/WorkoutForm.jsx';
 import WorkoutDetail from './pages/workouts/WorkoutDetail.jsx';
@@ -27,8 +26,7 @@ const guard = (el) => <ProtectedRoute>{el}</ProtectedRoute>;
 export default function App() {
   return (
     <>
-      <Navbar />
-      <main className="container">
+      <AppShell>
         <Routes>
           {/* Member 1 */}
           <Route path="/login" element={<Login />} />
@@ -60,7 +58,7 @@ export default function App() {
 
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
-      </main>
+    </AppShell>
     </>
   );
 }

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { getError } from '../../services/api.js';
 import Field from '../../components/Field.jsx';
-import authImg from '../../assets/img/auth.svg';
+import AuthLayout from '../../components/AuthLayout.jsx';
 
 const empty = { name: '', username: '', email: '', password: '', confirm: '' };
 
@@ -64,8 +64,7 @@ export default function Register() {
   };
 
   return (
-    <section className="card auth-card">
-      <img className="auth-img" src={authImg} alt="" />
+        <AuthLayout>
       <h1>Create your account</h1>
       <p className="muted">Track workouts, meals and progress in one place.</p>
       {error && <div className="alert alert-error" role="alert">{error}</div>}
@@ -91,6 +90,7 @@ export default function Register() {
         <button className="btn btn-primary" disabled={busy}>{busy ? 'Creating account...' : 'Create account'}</button>
       </form>
       <p className="muted center-text">Already registered? <Link to="/login">Log in</Link></p>
-    </section>
+        </AuthLayout>
   );
 }
+  
